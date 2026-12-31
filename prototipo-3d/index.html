@@ -40,7 +40,7 @@ new RGBELoader().setPath('./assets/hdri/').load('farm_field_2k.hdr',hdr=>{
   scene.background=hdr;
   scene.environmentIntensity=1.15;
   hdr.dispose();pmrem.dispose();
-},undefined,err=>console.warn('HDRI não carregado; mantendo iluminação física de fallback.',err));
+},undefined,err=>{console.warn('HDRI local não encontrado; usando céu procedural e iluminação física.',err);scene.background=new THREE.Color(0xb8d5df);});
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.47;controls.minDistance=11;controls.maxDistance=43;
 const skyFill=new THREE.HemisphereLight(0xeaf4ff,0x8b795d,2.25);scene.add(skyFill);
 const sun=new THREE.DirectionalLight(0xffd49a,4.2);sun.position.set(-16,28,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.bias=-.00018;sun.shadow.normalBias=.035;sun.shadow.radius=5;sun.shadow.camera.near=.5;sun.shadow.camera.far=90;scene.add(sun);
