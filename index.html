@@ -27,8 +27,8 @@ const soilMaps=proceduralMaps('soil'),pathMaps=proceduralMaps('path'),barkMaps=p
 groundMat.map=soilMaps.map;groundMat.roughnessMap=soilMaps.roughnessMap;groundMat.bumpMap=soilMaps.bumpMap;groundMat.bumpScale=.12;groundMat.color.set(0xffffff);groundMat.map.repeat.set(4,4);groundMat.roughness=.96;
 function box(parent,x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function sphere(parent,x,y,z,r,m,sx=1,sy=1,sz=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-wood.map=barkMaps.map;wood.roughnessMap=barkMaps.roughnessMap;wood.bumpMap=barkMaps.bumpMap;wood.bumpScale=.18;wood.color.set(0xffffff);
 const grassMat=mat(0x7fae61),pathMat=mat(0xc8a879),wood=mat(0xffffff),leafMats=[mat(0x356f36),mat(0x47863b),mat(0x5b9844),mat(0x70a94d),mat(0x2b6333)];
+wood.map=barkMaps.map;wood.roughnessMap=barkMaps.roughnessMap;wood.bumpMap=barkMaps.bumpMap;wood.bumpScale=.18;wood.color.set(0xffffff);
 // Textura orgânica do solo: pequenas variações de cor para evitar o aspecto de plano chapado.
 const groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=512;const gc=groundCanvas.getContext('2d');gc.fillStyle='#83b96b';gc.fillRect(0,0,512,512);for(let i=0;i<18000;i++){const v=105+Math.random()*55;gc.fillStyle='rgba(45,85,35,'+(Math.random()*.12)+')';gc.beginPath();gc.ellipse(Math.random()*512,Math.random()*512,1+Math.random()*4,.7+Math.random()*2,Math.random()*3,0,Math.PI*2);gc.fill()}const groundTex=new THREE.CanvasTexture(groundCanvas);groundTex.wrapS=groundTex.wrapT=THREE.RepeatWrapping;groundTex.repeat.set(3,3);groundTex.colorSpace=THREE.SRGBColorSpace;groundMat.map=groundTex;groundMat.color.set(0xffffff);
 // Lâminas largas e curvas, como grama de verdade; distribuição esparsa e baixa, sem pontas cônicas.
