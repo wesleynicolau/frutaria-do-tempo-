@@ -1,98 +1,83 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#5b3428"><title>Café do Tempo — Seu café, suas regras</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8dbb70"><title>Colheita Feliz — Fazenda</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
-:root{--coffee:#5b3428;--cream:#fff4df;--mint:#d9ead5;--green:#34734b;--gold:#e8ad43;--ink:#3d3029}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f3e5c8,#d9e8d0);font-family:Nunito,system-ui;color:var(--ink)}
-.app{max-width:1100px;margin:auto;padding:12px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.brand{font-size:clamp(25px,4vw,36px);font-weight:1000;color:var(--coffee)}.brand span{color:#b66b35}.stats{display:flex;gap:7px;flex-wrap:wrap}.stat{background:#fffaf0;border:2px solid #ead9b8;border-radius:14px;padding:7px 12px;box-shadow:0 3px 0 #d5c29e;font-weight:900}.stat small{display:block;font-size:10px;color:#8c7861}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:start}.game{background:#fff8e9;border:5px solid white;border-radius:22px;padding:8px;box-shadow:0 7px 0 #c6d2b4}.scene-wrap{position:relative;border-radius:14px;overflow:hidden;background:#ead8b8}canvas{display:block;width:100%;height:auto;touch-action:manipulation}.scene-label{position:absolute;left:10px;top:10px;background:#fff8e9eF;border-radius:12px;padding:7px 11px;font-size:12px;font-weight:900;box-shadow:0 2px 8px #4a302522;pointer-events:none}.side{display:grid;gap:10px}.panel{background:#fff8e9;border:3px solid white;border-radius:18px;padding:13px;box-shadow:0 4px 0 #d4d5b6}.panel h2{font-size:17px;margin:0 0 9px;color:var(--coffee)}.muted{font-size:12px;color:#897967;font-weight:800}.btn{width:100%;border:0;border-radius:12px;padding:10px;background:var(--green);color:white;font:900 14px Nunito;box-shadow:0 3px 0 #245336;cursor:pointer;margin:4px 0}.btn.gold{background:var(--gold);box-shadow:0 3px 0 #b47b28}.btn.light{background:#fff;border:2px solid #e7d8bb;color:var(--coffee);box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.recipe{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:10px;background:#f4ead4;margin:5px 0;font-size:12px;font-weight:900}.recipe button{border:0;background:#34734b;color:#fff;border-radius:8px;padding:6px 9px;font-weight:900}.bar{height:8px;background:#e8dcc6;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:#e8ad43;width:0}.notice{background:#e8f1df;border-radius:11px;padding:9px;font-size:12px;font-weight:800;min-height:40px;margin-top:9px}.bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bottom .btn{flex:1;min-width:120px}.modal-bg{display:none;position:fixed;inset:0;background:#24160f99;z-index:9;place-items:center;padding:18px}.modal{background:#fff8e9;border:5px solid white;border-radius:20px;padding:20px;width:min(420px,100%);max-height:85vh;overflow:auto}.modal h2{margin-top:0;color:var(--coffee)}.shopitem{display:flex;justify-content:space-between;align-items:center;padding:9px;background:#f3e7d0;border-radius:10px;margin:6px 0;font-weight:900;font-size:13px}.shopitem button{border:0;border-radius:8px;background:var(--gold);padding:7px 10px;font-weight:900;color:#fff}@media(max-width:780px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.app{padding:8px}}@media(max-width:440px){.side{grid-template-columns:1fr}.stat{padding:6px 9px}.scene-label{font-size:10px}}
-</style>
-</head>
-<body><main class="app">
-<header class="top"><div><div class="brand">☕ Café <span>do Tempo</span></div><div class="muted">Monte seu salão, prepare delícias e conquiste clientes.</div></div>
-<div class="stats"><div class="stat"><small>MOEDAS</small>🪙 <b id="coins">350</b></div><div class="stat"><small>NÍVEL</small>⭐ <b id="level">1</b></div><div class="stat"><small>EXPERIÊNCIA</small>✨ <b id="xp">0</b></div><div class="stat"><small>POPULARIDADE</small>❤️ <b id="pop">10</b></div></div></header>
-<div class="layout"><section class="game"><div class="scene-wrap"><canvas id="cafe" width="900" height="620"></canvas><div class="scene-label" id="sceneLabel">Seu primeiro café • toque nos móveis para selecionar</div></div><div class="bottom"><button class="btn light" id="decorate">🪑 Decorar salão</button><button class="btn light" id="shop">🛍️ Loja</button><button class="btn gold" id="expand">➕ Ampliar salão · 500</button></div><div class="notice" id="notice">Bem-vindo! Prepare um café ou pão de queijo para começar a atender.</div></section>
-<aside class="side"><section class="panel"><h2>🍳 Cozinha</h2><div class="muted">Escolha uma receita para preparar. Quando ficar pronta, será colocada no balcão.</div><div id="recipes"></div><div id="cooking"></div></section>
-<section class="panel"><h2>🧑‍🍳 Equipe</h2><div id="staff">👨‍🍳 Você está sozinho no salão.</div><button class="btn" id="hire">Contratar garçom · 180 🪙</button><button class="btn light" id="clean">🧹 Limpar salão</button></section>
-<section class="panel"><h2>📦 Balcão</h2><div id="stock">Ainda não há pratos prontos.</div><div class="muted">A equipe serve automaticamente se você contratar um garçom. Você também pode atender manualmente.</div><button class="btn gold" id="serve">🍽️ Servir próximo pedido</button></section></aside></div>
-</main>
-<div class="modal-bg" id="modalBg"><div class="modal"><h2 id="modalTitle">Loja</h2><div id="modalBody"></div><button class="btn light" id="closeModal">Fechar</button></div></div>
+:root{--green:#347b45;--dark:#235b36;--cream:#fff8e8;--gold:#e7ad39;--ink:#354832}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e8f2d8,#c8dfb5);font-family:Nunito,system-ui;color:var(--ink)}
+.app{max-width:1160px;margin:auto;padding:12px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:clamp(25px,4vw,39px);font-weight:1000;color:#2c693c;letter-spacing:-1px}.brand span{color:#c26d35}.sub{font-size:13px;color:#658060;font-weight:800}.stats{display:flex;gap:7px;flex-wrap:wrap}.stat{background:#fffdf3;border:2px solid #e5dbbc;border-radius:14px;padding:7px 12px;box-shadow:0 3px 0 #cfc7a8;font-weight:900}.stat small{display:block;font-size:10px;color:#78816b}.main{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:12px;margin-top:13px;align-items:start}.board{border:6px solid #fff8e8;border-radius:23px;overflow:hidden;background:#9bc9df;box-shadow:0 7px 0 #b5ca9e,0 15px 30px #365a3020}.canvas-wrap{position:relative}canvas{width:100%;height:auto;display:block;touch-action:manipulation}.tip{position:absolute;top:10px;left:10px;background:#fff9e9ed;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:900;box-shadow:0 3px 10px #324b2b25;pointer-events:none}.side{display:grid;gap:10px}.panel{background:var(--cream);border:3px solid #fff;border-radius:18px;padding:12px;box-shadow:0 4px 0 #d0d8b9}.panel h2{font-size:17px;margin:0 0 8px;color:#315f39}.small{font-size:11px;color:#7b806d;font-weight:800}.btn{border:0;border-radius:11px;padding:10px 12px;background:var(--green);color:#fff;font:900 13px Nunito;box-shadow:0 3px 0 var(--dark);cursor:pointer}.btn.gold{background:var(--gold);box-shadow:0 3px 0 #ad7626}.btn.light{background:#fff;color:#315f39;border:2px solid #d9e4c9;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.seed{display:flex;justify-content:space-between;align-items:center;background:#f2ead4;border-radius:10px;padding:7px;margin:5px 0;font-size:12px;font-weight:900;gap:5px}.seed button{border:0;border-radius:8px;background:#347b45;color:white;font:900 11px Nunito;padding:6px 8px}.seed button:disabled{opacity:.4}.selected{background:#e8f0dc;border-radius:10px;padding:9px;font-size:12px;font-weight:800;min-height:46px}.notice{margin-top:10px;background:#e6f0dc;border-radius:11px;padding:10px;font-size:12px;font-weight:900;min-height:40px}.bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bottom .btn{flex:1}.modalbg{display:none;position:fixed;inset:0;background:#1d3428aa;z-index:5;place-items:center;padding:16px}.modal{width:min(430px,100%);background:var(--cream);border:5px solid white;border-radius:20px;padding:18px;max-height:85vh;overflow:auto}.modal h2{margin:0 0 8px;color:#315f39}.shoprow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f0e8d3;border-radius:10px;padding:9px;margin:6px 0;font-size:12px;font-weight:900}.shoprow button{border:0;border-radius:8px;background:#e4a632;color:white;padding:7px 9px;font-weight:900}
+@media(max-width:780px){.main{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.app{padding:8px}}@media(max-width:430px){.side{grid-template-columns:1fr}.stat{padding:6px 9px}.tip{font-size:10px;max-width:75%}}
+</style></head><body><main class="app">
+<header class="top"><div><div class="brand">🌻 Colheita <span>Feliz</span></div><div class="sub">Sua fazenda, suas colheitas e muitas histórias.</div></div><div class="stats"><div class="stat"><small>MOEDAS</small>🪙 <b id="coins">120</b></div><div class="stat"><small>NÍVEL</small>⭐ <b id="level">1</b></div><div class="stat"><small>EXPERIÊNCIA</small>✨ <b id="xp">0</b></div><div class="stat"><small>DIA</small>☀️ <b id="day">1</b></div></div></header>
+<div class="main"><section><div class="board"><div class="canvas-wrap"><canvas id="farm" width="900" height="590"></canvas><div class="tip" id="tip">Toque em um canteiro para selecionar</div></div></div><div class="bottom"><button class="btn light" id="shop">🛒 Loja de sementes</button><button class="btn light" id="decor">🌳 Decoração</button><button class="btn gold" id="expand">🧱 Expandir terreno · 250</button></div><div class="notice" id="notice">Bem-vindo à sua fazenda! Escolha um canteiro e plante sua primeira semente.</div></section>
+<aside class="side"><section class="panel"><h2>🌱 Sementes</h2><div class="small">Escolha o que plantar no canteiro selecionado.</div><div id="seeds"></div></section>
+<section class="panel"><h2>🧺 Canteiro selecionado</h2><div class="selected" id="plotInfo">Nenhum canteiro selecionado.</div><div class="actions" style="margin-top:8px"><button class="btn" id="water">💧 Regar</button><button class="btn gold" id="harvest">🧺 Colher</button><button class="btn light" id="fertilize">🌿 Adubar</button><button class="btn light" id="clear">🧹 Limpar</button></div></section>
+<section class="panel"><h2>🎒 Mochila</h2><div id="inventory" class="small"></div><button class="btn light" id="sell" style="width:100%;margin-top:8px">💰 Vender colheita</button></section>
+<section class="panel"><h2>📜 Tarefas do dia</h2><div id="tasks" class="small">Plante 3 sementes e faça sua primeira colheita.</div><div class="small" style="margin-top:8px">Progresso: <b id="progress">0/4</b></div></section></aside></div>
+</main><div class="modalbg" id="modalbg"><div class="modal"><h2 id="modalTitle">Loja</h2><div id="modalBody"></div><button class="btn light" id="close" style="width:100%;margin-top:8px">Fechar</button></div></div>
 <script>
 (()=>{
-const canvas=document.getElementById('cafe'),ctx=canvas.getContext('2d');
-const $=id=>document.getElementById(id);
-const recipes=[
-{id:'coffee',name:'Café espresso',emoji:'☕',time:5,cost:4,price:18,xp:5},
-{id:'cheese',name:'Pão de queijo',emoji:'🧀',time:9,cost:7,price:28,xp:8},
-{id:'cake',name:'Fatia de bolo',emoji:'🍰',time:14,cost:11,price:42,xp:12},
-{id:'juice',name:'Suco natural',emoji:'🍊',time:11,cost:9,price:34,xp:10},
-{id:'toast',name:'Torrada especial',emoji:'🥪',time:18,cost:15,price:58,xp:16}
+const $=id=>document.getElementById(id),canvas=$('farm'),ctx=canvas.getContext('2d');
+const crops=[
+{id:'carrot',name:'Cenoura',emoji:'🥕',cost:8,seconds:35,sell:22,xp:8,color:'#ee8a32'},
+{id:'corn',name:'Milho',emoji:'🌽',cost:12,seconds:55,sell:34,xp:12,color:'#e7c34d'},
+{id:'strawberry',name:'Morango',emoji:'🍓',cost:16,seconds:75,sell:48,xp:16,color:'#d94d55'},
+{id:'pumpkin',name:'Abóbora',emoji:'🎃',cost:22,seconds:100,sell:68,xp:22,color:'#e88932'},
+{id:'tomato',name:'Tomate',emoji:'🍅',cost:14,seconds:65,sell:40,xp:14,color:'#d84b39'}
 ];
-let coins=350,xp=0,level=1,pop=10,served=0,staff=0,cleanliness=100,stock={},cooking=null,customers=[],lastSpawn=0,last=0,decorMode=false,selected=null,expanded=false,day=1;
-let furniture=[
-{type:'counter',x:120,y:90,w:240,h:65,label:'Balcão'},
-{type:'machine',x:150,y:180,w:90,h:70,label:'Cafeteira'},
-{type:'table',x:440,y:170,w:100,h:70,label:'Mesa',chairs:2},
-{type:'table',x:650,y:170,w:100,h:70,label:'Mesa',chairs:2},
-{type:'table',x:440,y:370,w:100,h:70,label:'Mesa',chairs:2},
-{type:'table',x:650,y:370,w:100,h:70,label:'Mesa',chairs:2},
-{type:'plant',x:70,y:470,w:55,h:70,label:'Planta'},
-{type:'register',x:330,y:180,w:65,h:60,label:'Caixa'}
-];
-function drawRounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
-function draw(){const g=ctx.createLinearGradient(0,0,0,620);g.addColorStop(0,'#f1dfbd');g.addColorStop(1,'#d8c29b');ctx.fillStyle=g;ctx.fillRect(0,0,900,620);
- // floor tiles
- for(let y=0;y<620;y+=55)for(let x=0;x<900;x+=75){ctx.strokeStyle='#cbb58f55';ctx.lineWidth=1;ctx.strokeRect(x,y,75,55)}
- // back wall and windows
- drawRounded(18,18,864,52,10,'#8a5940');ctx.fillStyle='#fff0d2';ctx.font='900 23px Nunito';ctx.fillText('CAFÉ DO TEMPO',38,52);
- for(const x of [500,620,740]){drawRounded(x,28,78,32,5,'#b9d9df','#f7e9ce');ctx.fillStyle='#fff7e8';ctx.fillRect(x+35,28,5,32)}
- furniture.forEach((o,i)=>{ctx.save();if(selected===i){ctx.shadowColor='#e6a52d';ctx.shadowBlur=18}
- if(o.type==='table'){drawRounded(o.x,o.y,o.w,o.h,18,'#a86e43','#71452f');drawRounded(o.x+8,o.y+8,o.w-16,o.h-16,13,'#d9a66d');ctx.fillStyle='#f7e8cb';ctx.beginPath();ctx.arc(o.x+o.w/2,o.y+o.h/2,9,0,7);ctx.fill();for(const cx of [o.x+12,o.x+o.w-12]){drawRounded(cx-12,o.y+o.h+5,24,20,6,'#557c68')}}
- else if(o.type==='counter'){drawRounded(o.x,o.y+12,o.w,o.h,10,'#70452f','#4d3027');drawRounded(o.x,o.y,o.w,24,8,'#bd8b59','#754a31');ctx.fillStyle='#fff0d5';ctx.font='900 16px Nunito';ctx.fillText('BALCÃO DE PEDIDOS',o.x+20,o.y+17)}
- else if(o.type==='machine'){drawRounded(o.x,o.y,o.w,o.h,12,'#bdc8c3','#6d7770');drawRounded(o.x+15,o.y+12,60,24,5,'#4c625d');ctx.fillStyle='#fff';ctx.font='30px Arial';ctx.fillText('☕',o.x+28,o.y+55)}
- else if(o.type==='plant'){ctx.fillStyle='#805338';ctx.fillRect(o.x+20,o.y+42,22,25);ctx.fillStyle='#42824c';ctx.beginPath();ctx.arc(o.x+31,o.y+25,28,0,7);ctx.fill()}
- else {drawRounded(o.x,o.y,o.w,o.h,9,'#d6a35e','#87552e');ctx.fillStyle='#fff4d9';ctx.font='28px Arial';ctx.fillText('▣',o.x+15,o.y+39)}
- ctx.restore();});
- // customers
- customers.forEach(c=>{ctx.save();ctx.shadowColor='#5a392455';ctx.shadowBlur=6;ctx.fillStyle=c.color;ctx.beginPath();ctx.arc(c.x,c.y,19,0,7);ctx.fill();ctx.fillStyle='#f2c49c';ctx.beginPath();ctx.arc(c.x,c.y-21,13,0,7);ctx.fill();ctx.fillStyle='#35251e';ctx.beginPath();ctx.arc(c.x-4,c.y-23,2,0,7);ctx.arc(c.x+5,c.y-23,2,0,7);ctx.fill();ctx.shadowBlur=0;drawRounded(c.x-28,c.y-53,56,20,8,'#fff8e8');ctx.fillStyle='#5a392b';ctx.font='900 12px Nunito';ctx.textAlign='center';ctx.fillText(c.state==='waiting'?'…':c.state==='eating'?'♥':'☕',c.x,c.y-39);ctx.restore()});
- // player avatar
- drawRounded(370,300,34,42,10,'#3c8b65');ctx.fillStyle='#e6b58d';ctx.beginPath();ctx.arc(387,290,17,0,7);ctx.fill();ctx.fillStyle='#70452f';ctx.beginPath();ctx.arc(387,281,18,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 12px Nunito';ctx.fillText('CHEF',365,359);
- // entrance
- drawRounded(820,500,55,90,8,'#76503a','#fff1d4');ctx.fillStyle='#fff0d2';ctx.font='900 13px Nunito';ctx.fillText('ENTRADA',808,600);
- ctx.textAlign='left';
-}
-function ui(){ $('coins').textContent=coins;$('xp').textContent=xp;$('level').textContent=level;$('pop').textContent=pop;
- $('recipes').innerHTML=recipes.map(r=>'<div class="recipe"><span>'+r.emoji+' '+r.name+'<br><small>'+r.time+'s · custo '+r.cost+' · venda '+r.price+'</small></span><button data-cook="'+r.id+'">Preparar</button></div>').join('');
- document.querySelectorAll('[data-cook]').forEach(b=>b.onclick=()=>cook(b.dataset.cook));
- $('staff').textContent=staff?('🧑‍🍳 '+staff+' garçom(ns) contratado(s). Atendimento automático ativo.'):'👨‍🍳 Você está sozinho. Contrate um garçom para agilizar o salão.';
- $('stock').innerHTML=Object.keys(stock).filter(k=>stock[k]>0).map(k=>{const r=recipes.find(x=>x.id===k);return r.emoji+' '+r.name+': <b>'+stock[k]+'</b>'}).join('<br>')||'Ainda não há pratos prontos.';
- $('cooking').innerHTML=cooking?'<div class="recipe"><span>🔥 Preparando '+cooking.recipe.name+'<div class="bar"><i style="width:'+Math.max(0,100*(1-cooking.left/cooking.recipe.time))+'%"></i></div></span><b>'+Math.ceil(cooking.left)+'s</b></div>':'<div class="muted">Nenhum preparo em andamento.</div>';
-}
+let state={coins:120,xp:0,level:1,day:1,plots:[],inventory:{},seeds:{carrot:5,corn:2,strawberry:1,pumpkin:0,tomato:2},expanded:false,decor:0,task:0};
+try{const saved=JSON.parse(localStorage.getItem('colheita-feliz-save-v1'));if(saved)state={...state,...saved}}catch(e){}
+let selected=-1,decorMode=false,last=performance.now(),toastTimer=0;
+const cols=6,rows=5,origin={x:450,y:165},tw=104,th=52;
+function makePlots(){if(state.plots.length)return;for(let i=0;i<cols*rows;i++)state.plots.push({crop:null,planted:0,watered:false,fertilized:false,unlocked:i<12})}
+makePlots();
+function save(){localStorage.setItem('colheita-feliz-save-v1',JSON.stringify(state))}
 function note(t){$('notice').textContent=t}
-function cook(id){if(cooking){note('O fogão já está ocupado. Aguarde terminar a receita.');return}const r=recipes.find(x=>x.id===id);if(coins<r.cost){note('Moedas insuficientes para comprar os ingredientes.');return}coins-=r.cost;cooking={recipe:r,left:r.time};note('Você começou a preparar '+r.name+'.');ui()}
-function spawn(){if(customers.length>=4)return;const tables=furniture.filter(x=>x.type==='table');const busy=customers.map(c=>c.table);const free=tables.find(t=>!busy.includes(t));if(!free){note('Não há mesas livres. Compre mais mesas para receber clientes.');return}customers.push({x:850,y:520,tx:free.x+free.w/2,ty:free.y+free.h+35,table:free,color:['#d77c62','#5684a0','#8c70a6','#d6a443'][Math.floor(Math.random()*4)],state:'arriving',patience:45,wait:0,order:recipes[Math.floor(Math.random()*Math.min(3+level,recipes.length))].id})}
-function serve(){const c=customers.find(x=>x.state==='waiting'&&stock[x.order]>0);if(!c)return;stock[c.order]--;c.state='eating';c.wait=8;coins+=recipes.find(r=>r.id===c.order).price;xp+=recipes.find(r=>r.id===c.order).xp;served++;pop=Math.min(100,pop+.4);note('Pedido servido! Você recebeu moedas e experiência.');checkLevel();ui()}
-function checkLevel(){const need=level*80;if(xp>=need){xp-=need;level++;coins+=120;pop+=3;note('Parabéns! Você chegou ao nível '+level+'. Novas receitas e móveis estão disponíveis.')} }
-function tick(dt){if(cooking){cooking.left-=dt;if(cooking.left<=0){stock[cooking.recipe.id]=(stock[cooking.recipe.id]||0)+3;note(cooking.recipe.name+' ficou pronto! 3 porções foram para o balcão.');cooking=null;ui()}}
- lastSpawn+=dt;if(lastSpawn>Math.max(7,18-pop*.08)){lastSpawn=0;spawn()}
- customers.forEach(c=>{if(c.state==='arriving'){const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy);if(d<3){c.state='waiting';note('Um cliente chegou! Prepare o pedido: '+recipes.find(r=>r.id===c.order).name+'.')}else{c.x+=dx/d*dt*65;c.y+=dy/d*dt*65}}
- else if(c.state==='waiting'){c.patience-=dt;if(c.patience<=0){c.state='leaving';pop=Math.max(0,pop-2);note('Um cliente foi embora sem ser atendido. A popularidade caiu.')}}
- else if(c.state==='eating'){c.wait-=dt;if(c.wait<=0)c.state='leaving'}
- else if(c.state==='leaving'){c.x+=dt*90;if(c.x>930)c.remove=true}});
- customers=customers.filter(c=>!c.remove);
- if(staff>0)serve();
+function pos(i){const x=i%cols,y=Math.floor(i/cols);return{x:origin.x+(x-y)*tw/2,y:origin.y+(x+y)*th/2}}
+function diamond(x,y,w,h,fill,stroke){ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+w/2,y);ctx.lineTo(x,y+h/2);ctx.lineTo(x-w/2,y);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
+function tree(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);rounded(-8,-5,16,52,5,'#80502f');for(const [dx,dy,r,col] of [[0,-42,34,'#347b43'],[-22,-25,25,'#4b984b'],[23,-24,25,'#5a9e4b'],[0,-8,26,'#438a43']]){ctx.beginPath();ctx.arc(dx,dy,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#326c3a';ctx.lineWidth=2;ctx.stroke()}ctx.restore()}
+function building(x,y,w,h,roof,label){rounded(x,y,w,h,8,'#d9b77d','#815b3c');ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-8,y+8);ctx.lineTo(x+w/2,y-h*.42);ctx.lineTo(x+w+8,y+8);ctx.closePath();ctx.fill();rounded(x+w*.39,y+h*.48,w*.22,h*.52,4,'#71462e');ctx.fillStyle='#fff3d2';ctx.font='900 12px Nunito';ctx.textAlign='center';ctx.fillText(label,x+w/2,y+h+15);ctx.textAlign='left'}
+function cropDraw(p,x,y,idx){const c=crops.find(z=>z.id===p.crop);if(!c)return;const growth=Math.min(1,(Date.now()-p.planted)/(c.seconds*1000*(p.watered?.72:1)));const ripe=growth>=1;const scale=.45+growth*.65;ctx.save();ctx.translate(x,y-8);ctx.scale(scale,scale);for(let j=0;j<3;j++){ctx.save();ctx.rotate((j-1)*.75);ctx.fillStyle=j===1?'#4e9446':'#69a94e';ctx.beginPath();ctx.ellipse(0,-18,8,21,0,0,Math.PI*2);ctx.fill();ctx.restore()}if(ripe){ctx.font='31px serif';ctx.textAlign='center';ctx.fillText(c.emoji,0,-29)}else{ctx.fillStyle=c.color;ctx.beginPath();ctx.arc(0,-22,8+growth*7,0,Math.PI*2);ctx.fill()}ctx.restore();if(ripe){ctx.fillStyle='#fff8e7';ctx.strokeStyle='#4c793c';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-23,y-65,46,19,8);ctx.fill();ctx.stroke();ctx.fillStyle='#365e34';ctx.font='900 10px Nunito';ctx.textAlign='center';ctx.fillText('PRONTO',x,y-52);ctx.textAlign='left'}}
+function draw(){const sky=ctx.createLinearGradient(0,0,0,590);sky.addColorStop(0,'#a8d4e8');sky.addColorStop(1,'#d7e8bd');ctx.fillStyle=sky;ctx.fillRect(0,0,900,590);
+ // distant hills
+ ctx.fillStyle='#8fbd79';ctx.beginPath();ctx.moveTo(0,205);ctx.quadraticCurveTo(160,125,320,205);ctx.quadraticCurveTo(500,110,690,195);ctx.quadraticCurveTo(810,135,900,180);ctx.lineTo(900,590);ctx.lineTo(0,590);ctx.fill();
+ // farm ground
+ diamond(450,355,850,440,'#82b765','#5d984e');
+ for(let i=0;i<18;i++){const x=(i*137)%870+15,y=220+(i*71)%320;ctx.fillStyle=i%2?'#6fa95d':'#91c575';ctx.beginPath();ctx.arc(x,y,2+i%3,0,7);ctx.fill()}
+ // fence line
+ for(let x=40;x<880;x+=48){rounded(x,105,7,75,3,'#98663f');ctx.fillStyle='#e0c28c';ctx.fillRect(x-8,120,24,7);ctx.fillRect(x-8,151,24,7)}
+ // background homestead
+ building(45,190,105,75,'#b76a48','CASINHA');building(735,185,105,78,'#a75b3e','CELEIRO');tree(215,230,.85);tree(675,240,.9);tree(845,340,.75);tree(75,390,.7);
+ // plots
+ state.plots.forEach((p,i)=>{const q=pos(i);const unlocked=p.unlocked;const isSel=i===selected;diamond(q.x,q.y,tw-4,th-4,unlocked?(isSel?'#a66e42':'#8b5b37'):'#b8b8a0',isSel?'#fff3a3':'#6e482f');if(unlocked){diamond(q.x,q.y-3,tw-16,th-17,p.crop?'#6b9b48':'#a8784c','#6b4b31');if(p.crop)cropDraw(p,q.x,q.y,i);else{ctx.fillStyle='#c59a65';for(let k=0;k<4;k++){ctx.beginPath();ctx.arc(q.x-18+k*12,q.y-4+(k%2)*5,2,0,7);ctx.fill()}}if(p.watered&&p.crop){ctx.fillStyle='#8bd8ef';ctx.font='15px serif';ctx.fillText('💧',q.x+30,q.y+5)}if(p.fertilized&&p.crop){ctx.fillStyle='#f4d45b';ctx.font='13px serif';ctx.fillText('✨',q.x-34,q.y+5)}}else{ctx.fillStyle='#6c6d5d';ctx.font='900 17px Nunito';ctx.textAlign='center';ctx.fillText('🔒',q.x,q.y+6);ctx.textAlign='left'}});
+ // farmhouse character and decorations
+ ctx.font='34px serif';ctx.fillText('🧑‍🌾',420,125);ctx.font='22px serif';ctx.fillText('🪣',540,128);ctx.fillText('🪵',575,135);
+ // birds and clouds
+ ctx.font='20px serif';ctx.fillText('☁️',300,75);ctx.fillText('☁️',610,90);ctx.fillText('🐦',500,90);
+ ctx.fillStyle='#fff8e8';ctx.font='900 14px Nunito';ctx.fillText('FAZENDA FELIZ',370,565);
 }
-function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;tick(dt);draw();requestAnimationFrame(loop)}
-canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;let hit=-1;furniture.forEach((o,i)=>{if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h)hit=i});if(hit>=0){selected=hit;if(decorMode){const o=furniture[hit];o.x=Math.max(20,Math.min(780,o.x+35));o.y=Math.max(80,Math.min(500,o.y+25));note('Móvel reposicionado. Toque novamente para mover mais.')}else note(furniture[hit].label+' selecionado. Use Decorar salão para reposicionar móveis.')}else selected=null});
-$('decorate').onclick=()=>{decorMode=!decorMode;$('sceneLabel').textContent=decorMode?'Modo decoração: toque em um móvel para reposicionar':'Seu café • receba clientes e prepare receitas';note(decorMode?'Modo de decoração ativado. Toque nos móveis para movê-los.':'Você voltou ao modo de atendimento.')};
-$('shop').onclick=()=>{const items=[['Mesa extra','table',120],['Planta decorativa','plant',65],['Cafeteira profissional','machine',240],['Balcão maior','counter',300]];$('modalTitle').textContent='🛍️ Loja do Café';$('modalBody').innerHTML=items.map((it,i)=>'<div class="shopitem"><span>'+it[0]+' · '+it[2]+' 🪙</span><button data-buy="'+i+'">Comprar</button></div>').join('');$('modalBg').style.display='grid';document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const it=items[+b.dataset.buy];if(coins<it[2]){note('Moedas insuficientes.');return}coins-=it[2];if(it[1]==='table')furniture.push({type:'table',x:500,y:480,w:100,h:70,label:'Mesa'});else if(it[1]==='plant')furniture.push({type:'plant',x:760,y:470,w:55,h:70,label:'Planta'});else if(it[1]==='machine')furniture.push({type:'machine',x:255,y:180,w:90,h:70,label:'Cafeteira'});else furniture.push({type:'counter',x:400,y:90,w:220,h:65,label:'Balcão'});note(it[0]+' comprado!');ui();$('modalBg').style.display='none'})};
-$('closeModal').onclick=()=>$('modalBg').style.display='none';
-$('serve').onclick=()=>{const before=served;serve();if(served===before)note('Ainda não há cliente esperando com um pedido pronto no balcão.')};
-$('hire').onclick=()=>{if(coins<180){note('Você precisa de 180 moedas para contratar.');return}coins-=180;staff++;note('Novo garçom contratado! Agora os pedidos são servidos automaticamente.');ui()};
-$('clean').onclick=()=>{cleanliness=100;note('✨ Salão limpo! Seus clientes agradecem.')};
-$('expand').onclick=()=>{if(expanded){note('Seu salão já foi ampliado nesta versão.');return}if(coins<500){note('Junte 500 moedas para ampliar o salão.');return}coins-=500;expanded=true;furniture.push({type:'table',x:250,y:470,w:100,h:70,label:'Mesa'});pop+=5;note('🎉 Salão ampliado! Uma nova mesa foi adicionada.');ui()};
-ui();requestAnimationFrame(loop);
+function progress(p){if(!p.crop)return 0;const c=crops.find(x=>x.id===p.crop);return Math.min(1,(Date.now()-p.planted)/(c.seconds*1000*(p.watered?.72:1)))}
+function ui(){ $('coins').textContent=state.coins;$('level').textContent=state.level;$('xp').textContent=state.xp;$('day').textContent=state.day;
+ $('seeds').innerHTML=crops.map(c=>'<div class="seed"><span>'+c.emoji+' '+c.name+'<br><small>'+c.seconds+'s · venda '+c.sell+' 🪙</small></span><span>'+state.seeds[c.id]+'<br><button data-plant="'+c.id+'">Plantar</button></span></div>').join('');
+ document.querySelectorAll('[data-plant]').forEach(b=>b.onclick=()=>plant(b.dataset.plant));
+ const p=state.plots[selected];if(!p)$('plotInfo').textContent='Toque em um dos canteiros da fazenda.';else if(!p.unlocked)$('plotInfo').textContent='Terreno bloqueado. Expanda sua fazenda para liberar.';else if(!p.crop)$('plotInfo').textContent='Canteiro vazio. Escolha uma semente para plantar.';else{const c=crops.find(x=>x.id===p.crop),pct=Math.floor(progress(p)*100);$('plotInfo').textContent=c.emoji+' '+c.name+' — '+(pct>=100?'PRONTO PARA COLHER':pct+'% crescido')+(p.watered?' · Regado':'')+(p.fertilized?' · Adubado':'')}
+ $('water').disabled=!p||!p.unlocked||!p.crop||p.watered;$('harvest').disabled=!p||!p.unlocked||!p.crop||progress(p)<1;$('fertilize').disabled=!p||!p.crop||p.fertilized||state.coins<5;$('clear').disabled=!p||!p.crop;
+ $('inventory').innerHTML=Object.keys(state.inventory).filter(k=>state.inventory[k]>0).map(k=>{const c=crops.find(x=>x.id===k);return c.emoji+' '+c.name+': '+state.inventory[k]}).join('<br>')||'Sua mochila está vazia.';
+ $('progress').textContent=state.task+'/4';$('tasks').textContent=state.task>=4?'🎉 Tarefa concluída! Continue cultivando.':'Plante e colha para completar a tarefa diária.';
+ $('expand').disabled=state.expanded||state.coins<250;
+}
+function plant(id){const p=state.plots[selected],c=crops.find(x=>x.id===id);if(!p||!p.unlocked){note('Selecione um canteiro liberado primeiro.');return}if(p.crop){note('Este canteiro já está ocupado. Colha ou limpe antes.');return}if(state.seeds[id]<=0){note('Você não tem essa semente. Compre mais na loja.');return}state.seeds[id]--;p.crop=id;p.planted=Date.now();p.watered=false;p.fertilized=false;state.task=Math.min(4,state.task+1);note(c.name+' plantada! Cuide dela enquanto cresce.');save();ui()}
+function water(){const p=state.plots[selected];if(!p||!p.crop||p.watered)return; p.watered=true;note('💧 Canteiro regado! O crescimento será mais rápido.');save();ui()}
+function harvest(){const p=state.plots[selected];if(!p||!p.crop||progress(p)<1)return;const c=crops.find(x=>x.id===p.crop);state.inventory[c.id]=(state.inventory[c.id]||0)+2;state.xp+=c.xp;state.task=Math.min(4,state.task+1);if(state.xp>=state.level*60){state.xp-=state.level*60;state.level++;state.coins+=80;note('⭐ Subiu para o nível '+state.level+'! Bônus de 80 moedas.')}else note('🎉 Você colheu '+c.name+'! +2 unidades e '+c.xp+' XP.');p.crop=null;p.watered=false;p.fertilized=false;save();ui()}
+function fertilize(){const p=state.plots[selected];if(!p||!p.crop||p.fertilized||state.coins<5)return;state.coins-=5;p.fertilized=true;p.planted-=crops.find(x=>x.id===p.crop).seconds*1000*.25;note('🌿 Adubo aplicado! A plantação cresceu mais rápido.');save();ui()}
+function clearPlot(){const p=state.plots[selected];if(!p||!p.crop)return;p.crop=null;p.watered=false;p.fertilized=false;note('Canteiro limpo. Você pode plantar novamente.');save();ui()}
+function sell(){let total=0,n=0;for(const c of crops){const qty=state.inventory[c.id]||0;if(qty){total+=qty*c.sell;n+=qty;state.inventory[c.id]=0}}if(!n){note('Sua mochila ainda não tem colheitas para vender.');return}state.coins+=total;note('💰 Você vendeu '+n+' produtos e recebeu '+total+' moedas!');save();ui()}
+function openShop(){const items=[{name:'Pacote de 5 cenouras',price:30,seed:'carrot',qty:5},{name:'Pacote de 5 milhos',price:45,seed:'corn',qty:5},{name:'Pacote de 5 morangos',price:60,seed:'strawberry',qty:5},{name:'Pacote de 5 abóboras',price:80,seed:'pumpkin',qty:5},{name:'Pacote de 5 tomates',price:50,seed:'tomato',qty:5}];$('modalTitle').textContent='🛒 Loja de sementes';$('modalBody').innerHTML=items.map((x,i)=>'<div class="shoprow"><span>'+x.name+' · '+x.price+' 🪙</span><button data-buy="'+i+'">Comprar</button></div>').join('');$('modalbg').style.display='grid';document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const x=items[+b.dataset.buy];if(state.coins<x.price){note('Moedas insuficientes.');return}state.coins-=x.price;state.seeds[x.seed]+=x.qty;note('Sementes compradas!');save();ui();$('modalbg').style.display='none'})}
+function expand(){if(state.expanded||state.coins<250)return;state.coins-=250;state.expanded=true;state.plots.forEach((p,i)=>{if(i>=12)p.unlocked=true});note('🎉 Fazenda ampliada! Novos canteiros liberados.');save();ui()}
+canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;let hit=-1;state.plots.forEach((p,i)=>{const q=pos(i);if(Math.abs(x-q.x)/(tw/2)+Math.abs(y-q.y)/(th/2)<.92)hit=i});if(hit>=0){selected=hit;ui();const p=state.plots[hit];note(!p.unlocked?'Esse terreno ainda está bloqueado.':p.crop?(progress(p)>=1?'Sua plantação está pronta! Colha para guardar os produtos.':'Sua plantação está crescendo. Regue para acelerar.'):'Canteiro vazio. Escolha uma semente para plantar.')}});
+$('water').onclick=water;$('harvest').onclick=harvest;$('fertilize').onclick=fertilize;$('clear').onclick=clearPlot;$('sell').onclick=sell;$('shop').onclick=openShop;$('expand').onclick=expand;$('close').onclick=()=>$('modalbg').style.display='none';
+$('decor').onclick=()=>{decorMode=!decorMode;note(decorMode?'🌳 Modo decoração: em breve você poderá posicionar itens decorativos.':'Modo decoração desativado.')};
+function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(t-toastTimer>1000){state.plots.forEach(p=>{});draw();}requestAnimationFrame(loop)}
+ui();draw();requestAnimationFrame(loop);
 })();
 </script></body></html>
