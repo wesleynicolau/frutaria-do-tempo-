@@ -22,6 +22,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Baixar HDRI CC0 do Poly Haven
+        run: |
+          mkdir -p prototipo-3d/assets/hdri
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/farm_field_2k.hdr" \
+            -o prototipo-3d/assets/hdri/farm_field_2k.hdr
+          test -s prototipo-3d/assets/hdri/farm_field_2k.hdr
       - name: Enviar site
         uses: actions/upload-pages-artifact@v3
         with:
